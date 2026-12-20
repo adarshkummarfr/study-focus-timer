@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Focus Timer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>🎯 Study Focus Timer</h1>
+      <p class="tagline">Pomodoro sessions, tasks, and streaks — no sign-up, works offline.</p>
+    </header>
+
+    <nav class="modes" aria-label="Timer mode">
+      <button class="mode active" data-mode="focus">Focus · 25m</button>
+      <button class="mode" data-mode="short">Short break · 5m</button>
+      <button class="mode" data-mode="long">Long break · 15m</button>
+    </nav>
+
+    <section class="timer-card">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="ring-bg" cx="110" cy="110" r="96" />
+          <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="96" />
+        </svg>
+        <div class="time" id="timeDisplay" role="timer" aria-live="polite">25:00</div>
+      </div>
+      <p class="status" id="statusText">Ready when you are.</p>
+      <div class="controls">
+        <button id="startPauseBtn" class="primary">▶ Start</button>
+        <button id="resetBtn">↺ Reset</button>
+      </div>
+      <p class="stats">
+        Sessions completed today: <strong id="sessionCount">0</strong>
+        · Total focus: <strong id="focusMinutes">0 min</strong>
+      </p>
+    </section>
+
+    <section class="tasks-card">
+      <h2>📋 Session tasks</h2>
+      <form id="taskForm">
+        <input id="taskInput" type="text" placeholder="What are you focusing on?" maxlength="80" autocomplete="off" />
+        <button type="submit" class="primary">Add</button>
+      </form>
+      <ul id="taskList"></ul>
+      <p class="hint">Tip: press <kbd>Space</kbd> to start/pause. Tasks and stats are saved in your browser.</p>
+    </section>
+
+    <footer>Built with vanilla HTML, CSS &amp; JavaScript by <a href="https://github.com/adarshkummarfr">Adarsh Kumar</a></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
